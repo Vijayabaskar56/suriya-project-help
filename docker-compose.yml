@@ -1,0 +1,32 @@
+services:
+  wordpress:
+    image: wordpress:latest
+    container_name: construz-wordpress
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - ./wordpress:/var/www/html
+      - ./construz:/var/www/html/wp-content/themes/construz
+      - ./construz-child:/var/www/html/wp-content/themes/construz-child
+      - ./Plugins/construz-core:/var/www/html/wp-content/plugins/construz-core
+    depends_on:
+      - db
+
+  db:
+    image: mysql:5.7
+    container_name: construz-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:
